@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local Cloudflare Pages development. Never commit the real value.
+ADMIN_EDITOR_KEY="replace-with-a-long-random-editor-key"

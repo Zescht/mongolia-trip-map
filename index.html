@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An interactive map journal of an overland journey across Mongolia." />
+    <meta name="theme-color" content="#151812" />
+    <title>Across Mongolia — A Journey in Motion</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="map" aria-label="Interactive map of the Mongolia trip"></div>
+
+      <button class="start-travel" id="start-travel" type="button">
+        <span>Start travel</span><i aria-hidden="true">→</i>
+      </button>
+
+      <header class="masthead">
+        <a class="brand" href="#" aria-label="Reset trip map">
+          <span class="brand-mark" aria-hidden="true">ᠮ</span>
+          <span>
+            <strong>Across Mongolia</strong>
+            <small>A journey in motion · July 2026</small>
+          </span>
+        </a>
+        <button class="icon-button" id="about-button" type="button" aria-label="About this map">?</button>
+      </header>
+
+      <section class="intro-card" id="intro-card">
+        <span class="eyebrow">The overland journal</span>
+        <h1><span id="trip-day-word">Seven</span> days.<br /><em>One wild road.</em></h1>
+        <p>Follow the colored trail west across Mongolia. Select any stretch of road to open its story.</p>
+        <div class="intro-stats" aria-label="Trip summary">
+          <span><b id="trip-distance">—</b><small>kilometres</small></span>
+          <span><b id="trip-days">8</b><small>travel days</small></span>
+          <span><b id="trip-points">—</b><small>recorded points</small></span>
+        </div>
+        <button class="primary-button" id="explore-button" type="button">Explore the route <span>↘</span></button>
+      </section>
+
+      <nav class="day-rail" aria-label="Trip days">
+        <button class="rail-label active" type="button" data-day="all">Full journey</button>
+        <div id="day-list"></div>
+      </nav>
+
+      <div class="map-key" aria-hidden="true">
+        <span><i class="solid-line"></i>Daily route</span>
+      </div>
+
+      <button class="reset-map" id="reset-map" type="button" title="Show full journey" aria-label="Show full journey">⌖</button>
+
+      <aside class="detail-panel" id="detail-panel" aria-hidden="true">
+        <div class="panel-color" id="panel-color"></div>
+        <button class="panel-close" id="panel-close" type="button" aria-label="Close route details">×</button>
+        <div class="panel-scroll">
+          <div class="panel-heading">
+            <span class="eyebrow" id="panel-eyebrow">Day 1 · Recorded route</span>
+            <h2 id="panel-title">8 July</h2>
+            <p id="panel-subtitle">Journey details</p>
+          </div>
+
+          <div class="metric-grid" id="metric-grid"></div>
+
+          <section class="story-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Field notes</span>
+                <h3>The story of this day</h3>
+              </div>
+              <button class="text-button" id="edit-note-button" type="button">Edit</button>
+            </div>
+            <p id="route-note" class="route-note"></p>
+            <textarea id="route-note-input" class="note-input" rows="5" placeholder="Write a memory, a place name, or something that happened on this day…"></textarea>
+            <div class="note-actions" id="note-actions">
+              <button class="secondary-button" id="cancel-note" type="button">Cancel</button>
+              <button class="primary-button compact" id="save-note" type="button">Save note</button>
+            </div>
+          </section>
+
+          <section class="media-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">From the road</span>
+                <h3>Photos & films</h3>
+              </div>
+              <label class="upload-button" for="media-upload">＋ Add media</label>
+              <input id="media-upload" type="file" accept="image/*,video/*" multiple hidden />
+            </div>
+            <div class="upload-note" id="upload-note">Saved privately in this browser for now</div>
+            <div class="media-grid" id="media-grid"></div>
+          </section>
+
+          <button class="see-more-button" id="see-more-button" type="button">
+            <span><small>Explore the recording</small>See every detail</span><b>→</b>
+          </button>
+        </div>
+      </aside>
+
+      <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+      <section class="data-modal" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="data-modal-title" hidden>
+        <header class="modal-header">
+          <div>
+            <span class="eyebrow">Complete GPX recording</span>
+            <h2 id="data-modal-title">Route data</h2>
+          </div>
+          <button class="panel-close modal-close" id="modal-close" type="button" aria-label="Close complete route data">×</button>
+        </header>
+        <div class="modal-body">
+          <div class="data-summary" id="data-summary"></div>
+          <div class="table-toolbar">
+            <p id="table-caption">Every recorded point from the GPX file.</p>
+            <div id="download-gpx-list" class="download-list" aria-label="Original GPX downloads"></div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead id="data-table-head"></thead>
+              <tbody id="data-table-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </section>
+
+      <section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+        <button class="panel-close modal-close" id="about-close" type="button" aria-label="Close about dialog">×</button>
+        <span class="eyebrow">About the journey</span>
+        <h2 id="about-title">A road drawn by memory</h2>
+        <p>Each color is one day on the road. Solid lines are recorded tracks; dashed lines bridge moments when the recorder paused.</p>
+        <p>Select a line or a date to explore its distance, elevation, timing, heart-rate data, notes, and media.</p>
+        <p class="model-credit">Vehicle model: <a href="https://sketchfab.com/3d-models/toyota-land-cruiser-j200-2017-83c6c2d57b5f4e8386100e18ca1bd9ef" target="_blank" rel="noreferrer">Toyota Land Cruiser J200 2017 by 506609</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Scaled and prepared for this interactive map.</p>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="loading-screen" id="loading-screen">
+        <span class="loading-mark">ᠮ</span>
+        <p>Tracing the journey…</p>
+      </div>
+    </main>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

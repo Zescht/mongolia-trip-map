@@ -1,0 +1,15 @@
+
+
+
+
+DONE
+
+- Add a little "speech bubble" type of thing saying "Day 1" , "Day 2" etc. / I will later give you instructions on the order what is day 1,2, etc. and where to put in. For now, just add some as placeholder.
+- When a route is being clicked, it highlights only the highlighted route and makes the other parts of the route appear faded. When I close that window of the highlighted route, the faded effect of all other routes remains. Please make sure that when a highlighted route and it's window with description and pictures is being closed, that the routes all return to original opacity.
+
+- When I click on a route and this route is split into legs, the effect of the route becoming more bold as I hover over it only makes the leg of the entire days route bold. Treat the routes as a full route with no different legs. So 09.07 might be split into legs, but is always displayed as one entire day route.
+
+- As you can see, the Journey of 09.07 and 12.07 overlaps. On the parts where the paths overlap, split the yellow line of 09.07 vertically and do the same with 12.07 as if you would create a yellow/green line where they overlap
+
+
+- The hovering "Day tags" should be much more elevated away from the actual route, so they don't "fully sit" on the route itself
