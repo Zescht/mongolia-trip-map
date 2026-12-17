@@ -5,3 +5,5 @@ dist/
 artifacts/
 gpx-mongolia-trip-naadam-files.zip
 New file 1.gpx
+gpx/gpx-files.zip
+__pycache__/

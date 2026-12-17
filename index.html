@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interaktive Reiseroute durch die Mongolei" />
+    <title>Unterwegs in der Mongolei</title>
+
+    <link rel="preconnect" href="https://v1.maps.black" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="vendor/maplibre-gl.css?v=5.12.0" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="map" aria-label="Interaktive Karte der Mongolei"></div>
+      <div class="map-shade" aria-hidden="true"></div>
+
+      <header class="topbar glass-panel">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M8 31.5 18.5 12l5 10 4.5-7.5L36 31.5H8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="m14.2 31.5 5-9 3.2 5.2 3.2-5 5.1 8.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Reisetagebuch · Mongolei 2026</p>
+          <h1>Unterwegs in der Mongolei</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="fit-routes" class="icon-button" type="button" title="Gesamte Route anzeigen" aria-label="Gesamte Route anzeigen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5" /></svg>
+          </button>
+          <button id="toggle-overview" class="button button-light" type="button">
+            <span class="button-dot"></span> Reiseverlauf
+          </button>
+        </div>
+      </header>
+
+      <aside id="overview" class="overview-panel glass-panel" aria-label="Reiseverlauf">
+        <div class="overview-heading">
+          <div>
+            <p class="eyebrow">Etappen</p>
+            <h2>Reiseverlauf</h2>
+          </div>
+          <span id="route-count" class="count-badge"></span>
+        </div>
+        <p class="overview-hint">Wähle eine Etappe oder klicke direkt auf die farbige Route.</p>
+        <div id="day-list" class="day-list"></div>
+      </aside>
+
+      <div class="map-key glass-panel" aria-label="Kartenlegende">
+        <span class="route-swatch"></span>
+        <span>Farbe = Reisetag</span>
+        <span class="key-divider"></span>
+        <span class="mouse-icon" aria-hidden="true"></span>
+        <span>Route anklicken</span>
+      </div>
+
+      <section id="detail-panel" class="detail-panel" aria-labelledby="detail-title" aria-hidden="true">
+        <div class="detail-accent"></div>
+        <button id="close-detail" class="close-button" type="button" aria-label="Etappe schließen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <div id="detail-scroll" class="detail-scroll"></div>
+      </section>
+
+      <div id="more-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button class="close-button modal-close" type="button" data-close-modal aria-label="Detailansicht schließen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+          <div id="modal-content" class="modal-content"></div>
+        </section>
+      </div>
+
+      <div id="map-error" class="map-error" hidden>
+        <strong>Die Karte konnte nicht geladen werden.</strong>
+        <span>Bitte prüfe deine Internetverbindung und lade die Seite neu.</span>
+      </div>
+    </main>
+
+    <script src="vendor/maplibre-gl.js?v=5.12.0"></script>
+    <script src="data/trip-data.js"></script>
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
